@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Dice Roller</title>
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient( 135deg, #fff1f2, #ffe4e6, #fecdd3);
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 42px;
+            color: #9f1239;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: #777;
+            margin-bottom: 28px;
+        }
+        
+        .dice-card {
+            background: white;
+            padding: 35px 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(159, 18, 57, 0.18);
+        }
+        
+        .dice-image {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 25px;
+        }
+        
+        .rolling {
+            animation: roll 0.5s ease;
+        }
+        
+        @keyframes roll {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+            25% {
+                transform: rotate(90deg) scale(1.08);
+            }
+            50% {
+                transform: rotate(180deg) scale(0.95);
+            }
+            75% {
+                transform: rotate(270deg) scale(1.05);
+            }
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+        
+        #result {
+            font-size: 19px;
+            font-weight: bold;
+            color: #9f1239;
+            margin-bottom: 20px;
+        }
+        
+        .roll-btn {
+            border: none;
+            outline: none;
+            padding: 13px 32px;
+            border-radius: 30px;
+            background: linear-gradient( 135deg, #e11d48, #be123c);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 7px 18px rgba(225, 29, 72, 0.25);
+            transition: 0.3s;
+        }
+        
+        .roll-btn:hover {
+            background: #9f1239;
+            transform: translateY(-3px);
+        }
+        
+        .roll-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .footer {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Dice Roller</h1>
+
+        <p class="subtitle">
+            Click the button and roll your lucky number!
+        </p>
+
+        <div class="dice-card">
+
+            <img src="one.png" alt="Dice" id="dice" class="dice-image">
+            <p id="result">
+
+                Roll the dice to start!
+
+            </p>
+
+            <button type="button" class="roll-btn" onclick="rollDice()">
+
+                🎲 Roll Dice
+
+            </button>
+        </div>
+        <p class="footer">
+            Random number generator • 1 to 6
+        </p>
+    </div>
+    <script>
+        const diceImg =
+            document.getElementById("dice");
+        const result =
+            document.getElementById("result");
+
+        function rollDice() {
+            diceImg.classList.remove("rolling");
+
+            void diceImg.offsetWidth;
+
+            diceImg.classList.add("rolling");
+
+
+            const min = 1;
+
+            const max = 7;
+
+            const randomNumber =
+                Math.floor(
+                    Math.random() * (max - min)
+                ) + min;
+
+            switch (randomNumber) {
+                case 1:
+                    diceImg.src = "one.png";
+                    result.innerText =
+                        "You rolled: 1";
+                    break;
+                case 2:
+                    diceImg.src = "two.png";
+                    result.innerText =
+                        "You rolled: 2";
+                    break;
+                case 3:
+                    diceImg.src = "three.png";
+                    result.innerText =
+                        "You rolled: 3";
+                    break;
+                case 4:
+                    diceImg.src = "four.png";
+                    result.innerText =
+                        "You rolled: 4";
+                    break;
+                case 5:
+                    diceImg.src = "five.png";
+                    result.innerText =
+                        "You rolled: 5";
+                    break;
+                case 6:
+                    diceImg.src = "six.png";
+                    result.innerText =
+                        "You rolled: 6";
+                    break;
+            }
+
+        }
+    </script>
+</body>
+
+</html>
